@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Verificação de Segurança</title>
+  <style>
+    body {
+      background:#f3f4f6;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .box {
+      width:360px;
+      margin:80px auto;
+      background:#fff;
+      border-radius:6px;
+      box-shadow:0 8px 20px rgba(0,0,0,.15);
+      padding:24px;
+    }
+    h1 {
+      font-size:18px;
+      color:#b91c1c;
+      margin-bottom:12px;
+    }
+    p {
+      font-size:14px;
+      color:#374151;
+    }
+    .alert {
+      background:#fee2e2;
+      color:#991b1b;
+      padding:10px;
+      border-radius:4px;
+      margin:14px 0;
+      font-size:13px;
+    }
+    button {
+      width:100%;
+      padding:12px;
+      background:#2563eb;
+      color:#fff;
+      border:none;
+      border-radius:4px;
+      font-size:15px;
+      cursor:pointer;
+      margin-top:10px;
+    }
+    button:hover {
+      background:#1d4ed8;
+    }
+    .reveal {
+      display:none;
+      margin-top:16px;
+      background:#ecfeff;
+      color:#155e75;
+      padding:12px;
+      border-radius:4px;
+      font-size:13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>⚠️ Ação imediata necessária</h1>
+    <p>Detectamos uma atividade incomum em sua conta.</p>
+
+    <div class="alert">
+      Para evitar o bloqueio temporário, confirme agora.
+    </div>
+
+    <button onclick="revelar()">Verificar conta</button>
+
+    <div class="reveal" id="reveal">
+      😂 <strong>Pegadinha!</strong><br>
+      Isso é apenas uma simulação visual de phishing.<br>
+      <strong>Nunca clique em links suspeitos.</strong>
+    </div>
+  </div>
+
+  <script>
+    function revelar() {
+      document.getElementById("reveal").style.display = "block";
+    }
+  </script>
+</body>
+</html>
