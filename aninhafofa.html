@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Para Minha Ana 💞 - Te Amo Infinito</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            background: linear-gradient(135deg, #f9e1ff, #ffe4f0, #fff0f5);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Roboto', sans-serif;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://media.discordapp.net/attachments/1465921543027687527/1470490039023566908/WhatsApp_Image_2026-02-09_at_15.41.10.jpeg?ex=698b7c11&is=698a2a91&hm=b549e491b774fa6dbb35345223fe6259dfac692e46176390d78f1a94dfb5804a&=&format=webp&width=656&height=881');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.12;
+            z-index: -2;
+        }
+        .container {
+            width: 90%;
+            max-width: 480px;
+            padding: 20px;
+        }
+        .page {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+            padding: 45px 30px;
+            text-align: center;
+            border: 2px solid #ffb6c1;
+            display: none;
+            opacity: 0;
+            transform: scale(0.98);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+        h1, h2 {
+            font-family: 'Great Vibes', cursive;
+            color: #ff69b4;
+            margin-bottom: 20px;
+            font-size: 3.6em;
+            text-shadow: 1px 1px 4px rgba(255,105,180,0.4);
+        }
+        h2 { font-size: 2.8em; }
+        p {
+            color: #333;
+            line-height: 1.7;
+            font-size: 1.22em;
+            margin: 20px 0;
+        }
+        .gratitude {
+            font-size: 1.45em;
+            color: #ff1493;
+            font-family: 'Dancing Script', cursive;
+            margin: 30px 0;
+            line-height: 1.6;
+        }
+        .highlight { color: #ff1493; font-family: 'Dancing Script', cursive; font-size: 1.6em; font-weight: bold; }
+        button {
+            margin-top: 35px;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff69b4, #da70d6);
+            color: white;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 8px 20px rgba(218,112,214,0.4);
+        }
+        button:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(218,112,214,0.6); }
+        .gif {
+            width: 90%;
+            max-width: 350px;
+            margin: 30px auto;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+        .final-image {
+            width: 100%;
+            max-width: 420px;
+            margin: 25px auto;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            border: 4px solid #ffb6c1;
+        }
+        .surpresa-btn { background: linear-gradient(135deg, #ff3366, #ff69b4); }
+        audio { display: none; }
+        @keyframes heartFloat { 0% { transform: translateY(0) rotate(0); opacity:1; } 100% { transform: translateY(-250px) rotate(1440deg); opacity:0; } }
+        .heart { position: fixed; font-size: 40px; pointer-events:none; z-index:999; animation: heartFloat 5s linear forwards; }
+        @keyframes confetti { 0% { transform: translateY(0) rotate(0); opacity:1; } 100% { transform: translateY(-450px) rotate(1800deg); opacity:0; } }
+        .confetti { position: fixed; width: 15px; height: 15px; border-radius:50%; z-index:999; animation: confetti 6s linear forwards; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page active" id="page0">
+            <h1>💌 Minha Ana...</h1>
+            <p style="font-size:1.4em; margin:40px 0;">Uma cartinha feita com todo o amor.<br>Clique para abrir e deixar a música tocar.</p>
+            <button onclick="abrirCarta()">Abrir com carinho ✨</button>
+        </div>
+        <div class="page" id="page1">
+            <h1>Te encontrei... 💕</h1>
+            <p>De todo o mundo, o destino me trouxe até <span class="highlight">você</span>.</p>
+            <p>Seu sorriso mudou minha vida desde o primeiro dia.</p>
+            <button onclick="nextPage()">Continuar ➜</button>
+        </div>
+        <div class="page" id="page2">
+            <h2>Você é pura magia ✨</h2>
+            <p>Seu jeito doce, suas risadas que iluminam tudo, como você me faz sentir completo...</p>
+            <p>Com você, cada dia vira o melhor da minha vida.</p>
+            <img class="gif" src="https://media.tenor.com/yE9ev9SkNesAAAAM/kiss-milk-and-mocha.gif" alt="Ursinhos Milk and Mocha se beijando com corações">
+            <button onclick="nextPage()">Mais um pedacinho do meu amor 💗</button>
+        </div>
+        <div class="page" id="page3">
+            <h2>Minha promessa pra você</h2>
+            <p>Quero estar ao seu lado em todos os risos.</p>
+            <p>Quero te fazer a mulher mais feliz do universo, todos os dias.</p>
+            <button onclick="nextPage()">Mais uma coisinha ➜</button>
+        </div>
+        <div class="page" id="page4">
+            <h2>Só mais um pouquinho... 💕</h2>
+            <p>Você merece todo o carinho do mundo, e eu vou te dar isso todos os dias.</p>
+            <img class="gif" src="https://media.tenor.com/yE9ev9SkNesAAAAM/kiss-milk-and-mocha.gif" alt="Mais beijinho dos ursinhos fofos">
+            <button onclick="nextPage()">Continuar ➜</button>
+        </div>
+        <div class="page" id="page5">
+            <h2>Uma foto especial só pra você 💕</h2>
+            <img class="final-image" src="https://media.discordapp.net/attachments/1465921543027687527/1470501986855030949/WhatsApp_Image_2026-02-09_at_16.29.22.jpeg?ex=698b8732&is=698a35b2&hm=6c008c1ba048648aa51ce317e2d9ab9aaff2e047016bf5070e439d42de6494a7&=&format=webp&width=495&height=881" alt="Foto especial">
+            <p class="gratitude">
+                Sou muito grato por você entender minhas brincadeiras e entrar na onda comigo.<br>
+                Espero que isso dure por bastante tempo, porque brincar e rir com você é uma das coisas que mais amo na vida 💕
+            </p>
+            <button onclick="nextPage()">Continuar ➜</button>
+        </div>
+        <div class="page" id="page6">
+            <h1>ANA, EU TE AMO DEMAIS! ❤️</h1>
+            <p>Você é meu presente, meu futuro, meu tudo.</p>
+            <img class="final-image" src="https://media.discordapp.net/attachments/1465921543027687527/1470493242880426045/WhatsApp_Image_2026-02-09_at_15.41.29.jpeg?ex=698b7f0d&is=698a2d8d&hm=15c8b875d463533492658e6b6889f66b05f258d91af3862c8a4ea6027d7ea129&=&format=webp&width=1090&height=881" alt="Você, minha linda">
+            <p>Clique bebezuda...</p>
+            <button class="surpresa-btn" onclick="explosaoDeAmor()">Receber todo meu amor 💖</button>
+        </div>
+    </div>
+
+    <audio id="musica" loop preload="auto">
+        <source src="https://overseas-apricot-nv24x0tp22.edgeone.app/Do%20Lado%20Dela%20[J_PX2rwNfSI].mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let pagina = 0;
+        const musica = document.getElementById('musica');
+
+        function playMusic() {
+            musica.muted = false;
+            musica.play().catch(() => setTimeout(() => musica.play(), 200));
+        }
+
+        function abrirCarta() {
+            playMusic();
+            document.getElementById('page0').classList.remove('active');
+            setTimeout(() => document.getElementById('page1').classList.add('active'), 800);
+            pagina = 1;
+        }
+
+        function nextPage() {
+            document.querySelector('.page.active').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('page' + (++pagina)).classList.add('active');
+            }, 800);
+        }
+
+        function explosaoDeAmor() {
+            playMusic();
+            musica.volume = 0.6;
+
+            for (let i = 0; i < 120; i++) {
+                let heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerText = ['💖','❤️','💕','💘','💗','💞','🫶'][Math.floor(Math.random()*7)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.bottom = '-80px';
+                heart.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 8000);
+            }
+
+            for (let i = 0; i < 180; i++) {
+                let conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.background = ['#ff69b4','#ba55d3','#ff1493','#ffb6c1','#da70d6','#ffc0cb'][Math.floor(Math.random()*6)];
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.bottom = '-50px';
+                conf.style.animationDuration = (Math.random() * 5 + 4) + 's';
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 9000);
+            }
+
+            setTimeout(() => {
+                alert("Ana, você é meu mundo inteiro! Te amo mais que tudo 💞");
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
